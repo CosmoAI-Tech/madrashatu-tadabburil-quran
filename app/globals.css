@@ -1,26 +1,44 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground: #111827;
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+}
+
+@layer base {
+  .font-serif {
+    font-family: var(--font-cormorant), serif;
+  }
+
+  .font-sans {
+    font-family: var(--font-jost), sans-serif;
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic), serif;
+  }
+
+  .font-bangla {
+    font-family: var(--font-bangla), sans-serif;
+  }
+}
+
+/* RTL Support for Arabic sections */
+[dir="rtl"] {
+  text-align: right;
+}
+
+.text-accent-gold {
+  color: #C2A578;
+}
+
+.bg-accent-gold {
+  background-color: #C2A578;
 }
