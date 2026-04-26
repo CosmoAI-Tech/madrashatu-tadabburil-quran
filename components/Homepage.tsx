@@ -1,25 +1,35 @@
 "use client";
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, PlayCircle, Monitor, MapPin, CheckCircle2 } from 'lucide-react';
 import { SectionTitle } from './SharedUI';
+import { VideoSection } from './VideoSection';
 import { MADRASA_NAME } from '@/data/lib';
 
 export const HomePage = () => {
+    // Function to scroll down to the video section for the tour
+    const scrollToTour = () => {
+        const element = document.getElementById('digital-tour');
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+    };
+
     return (
         <div className="relative">
             {/* Hero Section */}
             <section className="relative h-[90vh] flex items-center overflow-hidden">
                 <div className="absolute inset-0 z-0">
                     <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/95 to-emerald-900/50 z-10" />
-                    <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=2070" className="w-full h-full object-cover" alt="Madrasa Interior" />
+                    <img
+                        src="/images/cover2.jpg"
+                        className="w-full h-full object-cover"
+                        alt="Madrasa Interior"
+                    />
                 </div>
                 <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-4xl">
-                        <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 mb-8">
-                            <span className="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></span>
-                            <span className="text-white text-[10px] font-black uppercase tracking-[0.2em]">Bangladesh's First Digital Academy</span>
-                        </div>
 
                         <h1
                             dir="rtl"
@@ -28,7 +38,7 @@ export const HomePage = () => {
                             {MADRASA_NAME.arabic}
                         </h1>
 
-                        <h2 className="text-3xl md:text-5xl font-black text-amber-500 mb-6 uppercase tracking-tight">
+                        <h2 className="text-3xl md:text-5xl font-black text-amber-500 mb-6 uppercase tracking-tight font-sans">
                             {MADRASA_NAME.bangla}
                         </h2>
 
@@ -38,10 +48,19 @@ export const HomePage = () => {
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-4">
-                            <button className="bg-amber-500 text-white px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-2 hover:bg-emerald-800 transition-all shadow-xl">
+                            {/* FIXED: Using Link for proper client-side routing */}
+                            <Link
+                                href="/admission"
+                                className="bg-amber-500 text-white px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-2 hover:bg-emerald-800 transition-all shadow-xl active:scale-95"
+                            >
                                 Enroll Your Child <ArrowRight size={20} />
-                            </button>
-                            <button className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-2">
+                            </Link>
+
+                            {/* FIXED: Added onClick to scroll to the video/tour section */}
+                            <button
+                                onClick={scrollToTour}
+                                className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-2 hover:bg-white/20 transition-all active:scale-95"
+                            >
                                 <PlayCircle size={20} /> Digital Campus Tour
                             </button>
                         </div>
@@ -65,6 +84,11 @@ export const HomePage = () => {
                     ))}
                 </div>
             </section>
+
+            {/* Added ID for the smooth scroll anchor */}
+            <div id="digital-tour">
+                <VideoSection />
+            </div>
         </div>
     );
 };

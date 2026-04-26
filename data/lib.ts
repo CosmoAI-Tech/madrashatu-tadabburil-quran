@@ -21,6 +21,40 @@ export const NAV_LINKS = [
     { name: 'Contact', id: '/contact' },
 ];
 
+// --- VIDEO DATA ---
+export interface VideoItem {
+    id: number;
+    title: string;
+    description: string;
+    youtubeId: string;
+    thumbnail: string;
+}
+
+export const VIDEOS: VideoItem[] = [
+    {
+        id: 1,
+        title: "Digital Hifz Methodology",
+        description: "Experience our unique projector-based Quranic memorization technique.",
+        youtubeId: "dQw4w9WgXcQ",
+        thumbnail: "https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=800"
+    },
+    {
+        id: 2,
+        title: "Principal's Message",
+        description: "Maulana Bashirullah Qasemi on the importance of Tadabbur.",
+        youtubeId: "dQw4w9WgXcQ",
+        thumbnail: "https://images.unsplash.com/photo-1591604021695-0c69b7c05981?q=80&w=800"
+    },
+    {
+        id: 3,
+        title: "Magic Technique Tutorial",
+        description: "A demonstration of how students understand 60% of Quran translation.",
+        youtubeId: "dQw4w9WgXcQ",
+        thumbnail: "https://images.unsplash.com/photo-1523240715639-99a2f057b0ee?q=80&w=800"
+    }
+];
+
+// --- TEACHER DATA ---
 export interface Teacher {
     id: number;
     name: string;
@@ -38,7 +72,7 @@ export const TEACHERS: Teacher[] = [
         name: "Maulana Bashirullah Qasemi",
         role: "Principal",
         edu: "Senior Islamic Scholar",
-        bio: "Visionary leader and pioneer of digital Quranic education. Developer of the 'Magic Technique' for Quranic translation.",
+        bio: "Visionary leader and pioneer of digital Quranic education. Developer of the 'Magic Technique'.",
         expert: ["Tafseer", "Arabic Linguistics", "Digital Pedagogy"],
         image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200",
         phone: CONTACT_INFO.phonePrimary
@@ -55,7 +89,7 @@ export const TEACHERS: Teacher[] = [
     }
 ];
 
-// Renamed from 'Notice' to 'NoticeItem' to avoid naming collisions with the Component
+// --- NOTICE DATA ---
 export interface NoticeItem {
     id: number;
     date: string;
@@ -72,18 +106,11 @@ export const NOTICES: NoticeItem[] = [
         month: 'OCT',
         title: `Admission Open 2024-25: ${MADRASA_NAME.english}`,
         tag: 'Admission',
-        content: 'Admission is now open for Hifz and Madani Nisab. We use projectors to teach translation from the very beginning of the Hifz journey.'
-    },
-    {
-        id: 2,
-        date: '20',
-        month: 'OCT',
-        title: 'Quran Translation Guarantee Workshop',
-        tag: 'Academic',
-        content: 'Special workshop ensuring 60% understanding of the Quran for students who have reached 20 Para Hifz.'
+        content: 'Admission is now open for Hifz and Madani Nisab using modern digital tools.'
     }
 ];
 
+// --- ACADEMIC DATA ---
 export const DEPARTMENTS = [
     {
         title: "Digital Nazira & Hifz",
@@ -94,15 +121,5 @@ export const DEPARTMENTS = [
         title: "Madani Nisab (Accelerated)",
         desc: "Reaching Class 10 (Kafia) level in just 2 years with 60% translation understanding.",
         icon: "GraduationCap"
-    },
-    {
-        title: "Tafseer & Research",
-        desc: "Deep research into Quranic meanings and classical Arabic linguistics.",
-        icon: "Globe"
-    },
-    {
-        title: "Language Mastery",
-        desc: "Intensive training in Fusha Arabic followed by English proficiency.",
-        icon: "Users"
     }
 ];
